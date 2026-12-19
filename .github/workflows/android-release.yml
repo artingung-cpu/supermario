@@ -25,6 +25,16 @@ jobs:
           gradle-version: '8.9'
       - name: Build release APK
         run: gradle --no-daemon :app:assembleRelease
+      - name: Normalize release APK filename
+        shell: bash
+        run: |
+          APK_PATH="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name 'app-release.apk' -print -quit)"
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK was produced in app/build/outputs/apk/release"
+            find app/build/outputs -maxdepth 5 -type f -print || true
+            exit 1
+          fi
+          cp "$APK_PATH" app/build/outputs/apk/release/app-release.apk
       - name: Upload 7-day build artifact
         uses: actions/upload-artifact@v4
         with:

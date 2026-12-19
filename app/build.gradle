@@ -16,6 +16,8 @@ android {
 
     buildTypes {
         release {
+            // Sign the release APK with the standard debug key so it can be installed for testing.
+            signingConfig signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
